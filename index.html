@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Persepsi Mahasiswa Etnis Tionghoa terhadap Peran Gender — Monograf Psikologi Budaya</title>
+  <meta name="description" content="Monograf Riset Psikologi Budaya tentang Gender Role Beliefs Scale (GRBS) — Kelompok 12 Kelas YV, Fakultas Psikologi Universitas Tarumanagara, Jakarta 2026.">
+
+  <!-- Google Fonts: Instrument Serif & Newsreader -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="paper-wash" aria-hidden="true"></div>
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- =====================================================================
+       HEADER NAVIGASI UTAMA
+       ===================================================================== -->
+  <header class="top">
+    <a class="top-brand" href="#sketchbook">
+      <span class="crest-dot" aria-hidden="true"></span>
+      <span>Monograf Psikologi Budaya · GRBS</span>
+    </a>
+    <nav aria-label="Navigasi utama">
+      <a href="#sketchbook">Buku Kajian (9 Lembar)</a>
+      <a href="#ringkasan">Ringkasan &amp; Tim</a>
+      <a href="#indeks">Indeks Lembar</a>
+      <a href="#pustaka">Daftar Pustaka</a>
+      <span class="top-badge">UNTAR · Kelas YV · Kel. 12</span>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===================================================================
+         (1) HERO BUKU KAJIAN INTERAKTIF 9 LEMBAR (3D CURVED PAGE + LOUPE)
+         =================================================================== -->
+    <section id="sketchbook" class="hero" aria-label="Buku Kajian Interaktif">
+      <!-- Ornamen botani tinta kiri & kanan -->
+      <svg class="botany-ornament left" viewBox="0 0 220 320" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+        <path d="M18 310 C 42 240, 74 170, 126 74" />
+        <path d="M52 248 C 24 232, 12 206, 26 186 C 48 196, 56 222, 52 248 Z" fill="currentColor" fill-opacity="0.12"/>
+        <path d="M74 204 C 108 198, 134 176, 132 152 C 106 156, 84 178, 74 204 Z" fill="currentColor" fill-opacity="0.1"/>
+        <path d="M92 156 C 60 144, 44 118, 56 94 C 80 106, 92 132, 92 156 Z" fill="currentColor" fill-opacity="0.12"/>
+        <path d="M112 114 C 146 108, 174 86, 170 62 C 144 66, 122 88, 112 114 Z" fill="currentColor" fill-opacity="0.08"/>
+        <circle cx="132" cy="64" r="5" fill="currentColor" fill-opacity="0.35"/>
+      </svg>
+
+      <svg class="botany-ornament right" viewBox="0 0 220 320" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+        <path d="M198 16 C 166 84, 138 158, 92 264" />
+        <path d="M168 78 C 198 92, 208 118, 194 140 C 172 128, 164 102, 168 78 Z" fill="currentColor" fill-opacity="0.1"/>
+        <path d="M144 128 C 110 132, 86 154, 90 178 C 116 174, 136 152, 144 128 Z" fill="currentColor" fill-opacity="0.12"/>
+        <path d="M122 182 C 154 196, 168 222, 156 244 C 134 232, 122 206, 122 182 Z" fill="currentColor" fill-opacity="0.1"/>
+        <circle cx="88" cy="274" r="4.5" fill="currentColor" fill-opacity="0.35"/>
+      </svg>
+
+      <div class="hero-header">
+        <p class="hero-kicker">Fakultas Psikologi Universitas Tarumanagara · Jakarta 2026</p>
+        <h1 class="hero-title">Persepsi Mahasiswa Etnis Tionghoa terhadap Peran Gender dalam Masyarakat</h1>
+        <p class="hero-sub">Monograf Kajian Psikologi Budaya &amp; Eksplorasi Psikometrik Gender Role Beliefs Scale (GRBS)</p>
+      </div>
+
+      <div class="sb-wrap" id="sbWrap">
+        <div class="sb-stage" id="sbStage">
+          <button class="sb-arrow left" id="sbLeft" aria-label="Halaman sebelumnya">
+            <svg viewBox="0 0 14 44" width="14" height="36" fill="none" aria-hidden="true">
+              <polyline points="11,3 3,22 11,41" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+
+          <div class="sb-3d" id="sb3d">
+            <div class="sb-tilt" id="sbTilt">
+              <div class="sb-cast ambient" aria-hidden="true"></div>
+              <div class="sb-cast contact" aria-hidden="true"></div>
+              <div class="sb-cast hair" aria-hidden="true"></div>
+              <div class="sb-book" id="sbBook"></div>
+            </div>
+            <div class="zoomwrap" id="zoomWrap" aria-hidden="true">
+              <div class="zoominner" id="zoomInner"></div>
+            </div>
+            <div class="loupe" id="loupe" title="Geser kaca pembesar di atas halaman">
+              <span class="grip"></span>
+              <span class="ring">
+                <span class="lens" id="loupeLens"></span>
+              </span>
+            </div>
+          </div>
+
+          <button class="sb-arrow right" id="sbRight" aria-label="Halaman berikutnya">
+            <svg viewBox="0 0 14 44" width="14" height="36" fill="none" aria-hidden="true">
+              <polyline points="3,3 11,22 3,41" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="sb-captions" id="sbCaptions"></div>
+
+        <div class="sb-tools" role="group" aria-label="Kontrol tampilan buku">
+          <span class="page-counter" id="pageCounter">01 / 09</span>
+          <span class="tool-sep" aria-hidden="true"></span>
+          <button class="tool" id="zOut" aria-label="Perkecil tampilan">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+              <circle cx="8.6" cy="8.6" r="5.6"/><path d="M12.8 12.8 17.4 17.4M6.2 8.6h4.8"/>
+            </svg>
+          </button>
+          <span class="zoom-read" id="zRead">100%</span>
+          <button class="tool" id="zIn" aria-label="Perbesar tampilan">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+              <circle cx="8.6" cy="8.6" r="5.6"/><path d="M12.8 12.8 17.4 17.4M6.2 8.6h4.8M8.6 6.2v4.8"/>
+            </svg>
+          </button>
+          <span class="tool-sep" aria-hidden="true"></span>
+          <button class="tool" id="loupeBtn" aria-label="Aktifkan/nonaktifkan kaca pembesar" aria-pressed="true" title="Kaca Pembesar (Loupe)">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+              <circle cx="8.8" cy="8.8" r="5.8"/><path d="M13 13l4.4 4.4"/><path d="M6.4 7.2a3.2 3.2 0 0 1 2.4-1.4" opacity="0.55"/>
+            </svg>
+          </button>
+        </div>
+
+        <p class="sb-hint" id="sbHint">Seret tepi halaman atau klik panah untuk membalik · Geser kaca pembesar untuk meneliti detail</p>
+      </div>
+
+      <button class="hero-down" id="heroDown" aria-label="Gulir ke ringkasan penelitian">
+        <svg viewBox="0 0 44 22" width="32" height="16" fill="none" aria-hidden="true">
+          <polyline points="3,3 22,11 41,3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <polyline points="3,11 22,19 41,11" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </section>
+
+    <div class="brush-rule" aria-hidden="true">✦</div>
+
+    <!-- ===================================================================
+         (2) RINGKASAN PENELITIAN, RUMUSAN MASALAH, TUJUAN & IDENTITAS TIM
+         =================================================================== -->
+    <section id="ringkasan" class="container" aria-labelledby="heading-ringkasan">
+      <div class="overview-grid">
+        <div>
+          <p class="section-eyebrow">Bab 1 &amp; Bab 2 · Ikhtisar Monograf</p>
+          <h2 id="heading-ringkasan" class="section-heading">Konteks Budaya &amp; Keyakinan Peran Gender</h2>
+          <p class="editorial-lead">
+            Dalam kehidupan bermasyarakat, laki-laki dan perempuan kerap dihadapkan pada ekspektasi sosial yang berbeda—mulai dari pembagian tanggung jawab domestik, peran pencari nafkah utama, hingga otoritas pengambilan keputusan dalam keluarga (Walter, 2018; Eagly &amp; Sczesny, 2019).
+          </p>
+          <p class="editorial-body">
+            Melalui perspektif psikologi budaya dan konsep <em>self-construal</em> (Li et al., 2024), penelitian ini mengkaji bagaimana mahasiswa etnis Tionghoa di Indonesia memaknai pembagian peran gender di tengah dinamika tradisi kekeluargaan dan modernitas pendidikan. Menggunakan instrumen asli 20 item <strong>Gender Role Beliefs Scale (GRBS)</strong> dari Kerr dan Holden (1996), studi ini memetakan kecenderungan pandangan responden pada spektrum tradisional hingga egaliter tanpa menggeneralisasi keberagaman pengalaman setiap individu.
+          </p>
+
+          <div class="rq-grid">
+            <article class="rq-card maroon">
+              <h3>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.8 2.1c-.8.5-1.3 1.1-1.3 1.9v.5"/><circle cx="12" cy="17" r="1" fill="currentColor"/></svg>
+                Rumusan Masalah
+              </h3>
+              <ol class="rq-list">
+                <li>Bagaimana gambaran persepsi mahasiswa etnis Tionghoa terhadap peran gender dalam masyarakat?</li>
+                <li>Bagaimana kecenderungan keyakinan peran gender mahasiswa etnis Tionghoa berdasarkan pandangan tradisional dan egaliter?</li>
+              </ol>
+            </article>
+
+            <article class="rq-card jade">
+              <h3>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>
+                Tujuan Penelitian
+              </h3>
+              <ol class="rq-list">
+                <li>Mengetahui gambaran persepsi mahasiswa etnis Tionghoa terhadap peran gender dalam masyarakat.</li>
+                <li>Mengidentifikasi kecenderungan keyakinan peran gender mahasiswa etnis Tionghoa berdasarkan pandangan tradisional dan egaliter.</li>
+              </ol>
+            </article>
+          </div>
+        </div>
+
+        <!-- Kartu Identitas Tim Peneliti UNTAR -->
+        <aside class="team-card" aria-label="Identitas Tim Peneliti">
+          <div class="untar-header">
+            <!-- Lambang Editorial Universitas Tarumanagara -->
+            <svg class="untar-crest" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <polygon points="32,4 58,22 48,56 16,56 6,22" fill="rgba(143,45,42,0.08)"/>
+              <path d="M32 14 C 26 24, 22 32, 32 46 C 42 32, 38 24, 32 14 Z" fill="rgba(143,45,42,0.18)"/>
+              <path d="M20 34 C 24 42, 40 42, 44 34" stroke-linecap="round"/>
+              <line x1="32" y1="10" x2="32" y2="50" stroke-width="1.4"/>
+            </svg>
+            <div>
+              <h3 class="untar-meta-title">Kelompok 12 · Kelas YV</h3>
+              <p class="untar-meta-sub">Program Studi S1 Psikologi · UNTAR</p>
+            </div>
+          </div>
+
+          <div class="lecturer-box">
+            <p class="lecturer-label">Dosen Pengampu</p>
+            <p class="lecturer-name">Dr. Dra. Fransisca Iriani Roesmala Dewi, M.SI.</p>
+          </div>
+
+          <ul class="member-list">
+            <li class="member-item">
+              <span class="member-name">Andika Halim</span>
+              <span class="member-nim">535240096</span>
+            </li>
+            <li class="member-item">
+              <span class="member-name">Kenneth Kusnadi</span>
+              <span class="member-nim">535240117</span>
+            </li>
+            <li class="member-item">
+              <span class="member-name">Jason Marcello S</span>
+              <span class="member-nim">705240047</span>
+            </li>
+            <li class="member-item">
+              <span class="member-name">Benedict Sebastian</span>
+              <span class="member-nim">705240100</span>
+            </li>
+          </ul>
+
+          <div class="team-footer">
+            <span>Fakultas Psikologi</span>
+            <span>Universitas Tarumanagara · Jakarta 2026</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <div class="brush-rule short" aria-hidden="true">✦</div>
+
+    <!-- ===================================================================
+         (3) INDEKS 9 LEMBAR KAJIAN (TERHUBUNG LANGSUNG KE BUKU INTERAKTIF)
+         =================================================================== -->
+    <section id="indeks" class="container" aria-labelledby="heading-indeks">
+      <p class="section-eyebrow jade">Daftar Lembar Arsip</p>
+      <h2 id="heading-indeks" class="section-heading">Indeks 9 Lembar Kajian Monograf</h2>
+      <p class="editorial-body" style="margin-bottom: 10px;">
+        Pilih salah satu lembar di bawah ini untuk membuka halaman kajian terkait secara langsung pada buku sketsa interaktif di atas.
+      </p>
+      <ol class="plate-list" id="plateList"></ol>
+    </section>
+
+    <div class="brush-rule" aria-hidden="true">✦</div>
+
+    <!-- ===================================================================
+         (4) DAFTAR PUSTAKA LENGKAP 8 REFERENSI ILMIAH
+         =================================================================== -->
+    <section id="pustaka" class="container" aria-labelledby="heading-pustaka">
+      <p class="section-eyebrow jade">Rujukan Akademik · APA 7th</p>
+      <h2 id="heading-pustaka" class="section-heading">Daftar Pustaka</h2>
+      <ol class="bib-list" id="bibList"></ol>
+    </section>
+
+    <div class="brush-rule short" aria-hidden="true">✦</div>
+    <footer class="colophon">
+      Universitas Tarumanagara · Fakultas Psikologi · Kelas YV Kelompok 12<br>
+      Jakarta 2026 · Monograf Psikologi Budaya
+    </footer>
+  </main>
+
+  <div class="toast-msg" id="toastMsg" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -70,6 +70,13 @@ body {
 /* =========================================================================
    HEADER NAVIGASI
    ========================================================================= */
+/* =========================================================================
+   HEADER NAVIGASI DROPDOWN
+   ========================================================================= */
+section[id] {
+  scroll-margin-top: 72px;
+}
+
 .top {
   position: sticky;
   top: 0;
@@ -77,9 +84,9 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  padding: 13px 28px;
-  background: rgba(246, 240, 227, 0.9);
+  gap: 12px;
+  padding: 11px 24px;
+  background: rgba(246, 240, 227, 0.94);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--rule);
 }
@@ -87,51 +94,135 @@ body {
 .top-brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
   text-decoration: none;
   color: var(--ink);
   font-family: var(--font-display);
-  font-size: 1.25rem;
+  font-size: 1.22rem;
   letter-spacing: 0.01em;
+  min-width: 0;
+}
+
+.top-brand span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .crest-dot {
-  width: 10px;
-  height: 10px;
+  flex-shrink: 0;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
   background: var(--maroon);
   box-shadow: 0 0 0 3px rgba(143, 45, 42, 0.18);
 }
 
-.top nav {
-  display: flex;
+.nav-dropdown {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.nav-toggle {
+  display: inline-flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 18px;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(143, 45, 42, 0.32);
+  background: var(--paper-card);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
 }
 
-.top nav a {
-  text-decoration: none;
-  color: var(--ink-soft);
-  font-size: 0.92rem;
-  transition: color 0.2s ease;
-}
-
-.top nav a:hover {
+.nav-toggle:hover,
+.nav-toggle[aria-expanded="true"] {
+  border-color: var(--maroon);
+  background: var(--maroon-soft);
   color: var(--maroon);
 }
 
+.nav-chevron {
+  transition: transform 0.2s ease;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-chevron {
+  transform: rotate(180deg);
+}
+
+.nav-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  width: min(280px, 88vw);
+  padding: 8px;
+  border-radius: 14px;
+  background: var(--paper-card);
+  border: 1px solid var(--rule);
+  box-shadow: 0 18px 38px -12px rgba(35, 28, 24, 0.28);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 50;
+}
+
+.nav-menu[hidden] {
+  display: none;
+}
+
+.nav-menu a {
+  display: block;
+  padding: 9px 12px;
+  border-radius: 9px;
+  text-decoration: none;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.nav-menu a:hover,
+.nav-menu a:focus-visible {
+  background: var(--maroon-soft);
+  color: var(--maroon);
+}
+
+.nav-menu-footer {
+  margin-top: 6px;
+  padding: 8px 10px 4px;
+  border-top: 1px dotted var(--rule);
+  text-align: center;
+}
+
 .top-badge {
-  font-size: 0.78rem;
+  display: inline-block;
+  font-size: 0.74rem;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   padding: 4px 10px;
   border-radius: 999px;
-  border: 1px solid rgba(143, 45, 42, 0.3);
-  background: var(--maroon-soft);
-  color: var(--maroon);
+  border: 1px solid rgba(40, 89, 75, 0.28);
+  background: var(--jade-soft);
+  color: var(--jade);
   font-weight: 500;
+}
+
+@media (max-width: 640px) {
+  .top {
+    padding: 10px 14px;
+  }
+
+  .top-brand {
+    font-size: 1.02rem;
+  }
+
+  .nav-toggle {
+    padding: 6px 12px;
+    font-size: 0.85rem;
+  }
 }
 
 /* =========================================================================

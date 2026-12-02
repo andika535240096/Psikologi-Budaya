@@ -25,15 +25,27 @@
       <span class="crest-dot" aria-hidden="true"></span>
       <span>Monograf Psikologi Budaya · Kel. 12</span>
     </a>
-    <nav aria-label="Navigasi utama">
-      <a href="#sketchbook">Buku Kajian (12 Lembar)</a>
-      <a href="#ringkasan">Bab 1–2 &amp; Tim</a>
-      <a href="#indeks">Indeks Lembar</a>
-      <a href="#metode-hasil">Bab 3–4 · Metode &amp; Hasil</a>
-      <a href="#kesimpulan-saran">Bab 5 · Kesimpulan &amp; Ajakan</a>
-      <a href="#pustaka">Daftar Pustaka</a>
-      <span class="top-badge">UNTAR · Kelas YV · Kel. 12</span>
-    </nav>
+
+    <div class="nav-dropdown" id="navDropdown">
+      <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu">
+        <span>Menu Bagian</span>
+        <svg class="nav-chevron" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="5 7.5 10 12.5 15 7.5"></polyline>
+        </svg>
+      </button>
+
+      <nav class="nav-menu" id="navMenu" aria-label="Navigasi utama" hidden>
+        <a href="#sketchbook">Buku Kajian · 12 Lembar</a>
+        <a href="#ringkasan">Bab 1–2 &amp; Tim</a>
+        <a href="#indeks">Indeks Lembar</a>
+        <a href="#metode-hasil">Bab 3–4 · Metode &amp; Hasil</a>
+        <a href="#kesimpulan-saran">Bab 5 · Kesimpulan &amp; Ajakan</a>
+        <a href="#pustaka">Daftar Pustaka</a>
+        <div class="nav-menu-footer">
+          <span class="top-badge">UNTAR · Kelas YV · Kel. 12</span>
+        </div>
+      </nav>
+    </div>
   </header>
 
   <main>

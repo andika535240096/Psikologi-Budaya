@@ -600,6 +600,45 @@ window.addEventListener("resize", () => {
 });
 
 /* =========================================================================
+   DROPDOWN NAVIGASI UTAMA
+   ========================================================================= */
+const navDropdown = document.getElementById("navDropdown");
+const navToggle = document.getElementById("navToggle");
+const navMenu = document.getElementById("navMenu");
+
+function setNavOpen(isOpen) {
+  if (!navToggle || !navMenu) return;
+  navToggle.setAttribute("aria-expanded", String(isOpen));
+  navMenu.hidden = !isOpen;
+}
+
+if (navToggle && navMenu) {
+  navToggle.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const isCurrentlyOpen = navToggle.getAttribute("aria-expanded") === "true";
+    setNavOpen(!isCurrentlyOpen);
+  });
+
+  navMenu.addEventListener("click", (e) => {
+    if (e.target.closest("a")) {
+      setNavOpen(false);
+    }
+  });
+
+  document.addEventListener("click", (e) => {
+    if (navDropdown && !navDropdown.contains(e.target)) {
+      setNavOpen(false);
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      setNavOpen(false);
+    }
+  });
+}
+
+/* =========================================================================
    INISIALISASI HALAMAN
    ========================================================================= */
 buildIndexAndBib();

@@ -1,6 +1,6 @@
 /* =========================================================================
    MONOGRAF PSIKOLOGI BUDAYA — KELOMPOK 12 UNTAR (BAB 1 – BAB 5)
-   Buku Kajian Interaktif 12 Lembar + Kaca Pembesar + Indeks & Pustaka
+   Buku Kajian Interaktif 12 Lembar + Indeks & Pustaka
    ========================================================================= */
 
 const PLATES = [
@@ -387,8 +387,6 @@ const sbRight = document.getElementById("sbRight");
 const zOut = document.getElementById("zOut");
 const zIn = document.getElementById("zIn");
 const zRead = document.getElementById("zRead");
-const zoomWrap = document.getElementById("zoomWrap");
-const zoomInner = document.getElementById("zoomInner");
 const plateList = document.getElementById("plateList");
 const bibList = document.getElementById("bibList");
 const heroDown = document.getElementById("heroDown");
@@ -405,7 +403,7 @@ function showToast(message) {
 }
 
 /* =========================================================================
-   RENDER HALAMAN BUKU 3D & SINKRONISASI KACA PEMBESAR
+   RENDER HALAMAN BUKU 3D
    ========================================================================= */
 function pad2(n) {
   return String(n).padStart(2, "0");
@@ -429,8 +427,6 @@ function renderBook(index, direction = 0) {
 
   sbLeft.disabled = safeIndex === 0;
   sbRight.disabled = safeIndex === PLATES.length - 1;
-  if (zoomInner) zoomInner.innerHTML = plate.html;
-
   // Tandai kartu aktif di Indeks Lembar
   document.querySelectorAll(".plate-item button").forEach((btn, idx) => {
     btn.classList.toggle("active", idx === safeIndex);
@@ -526,29 +522,10 @@ sb3d.addEventListener("mousemove", (e) => {
   const nx = (e.clientX - rect.left) / rect.width - 0.5;
   const ny = (e.clientY - rect.top) / rect.height - 0.5;
   sbTilt.style.transform = `scale(${zoomLevel}) rotateY(${nx * 4.5}deg) rotateX(${-ny * 3.5}deg)`;
-
-  if (zoomWrap && zoomInner) {
-    const lensSize = zoomWrap.offsetWidth;
-    const lensLeft = Math.max(0, Math.min(rect.width - lensSize, e.clientX - rect.left - lensSize / 2));
-    const lensTop = Math.max(0, Math.min(rect.height - lensSize, e.clientY - rect.top - lensSize / 2));
-    zoomWrap.style.left = `${lensLeft}px`;
-    zoomWrap.style.top = `${lensTop}px`;
-    zoomWrap.classList.add("visible");
-
-    const bookRect = sbBook.getBoundingClientRect();
-    const scale = 1.8;
-    const sourceX = e.clientX - bookRect.left;
-    const sourceY = e.clientY - bookRect.top;
-    zoomInner.style.width = `${bookRect.width / zoomLevel}px`;
-    zoomInner.style.minHeight = `${bookRect.height / zoomLevel}px`;
-    zoomInner.style.left = `${-(sourceX / zoomLevel) * scale + lensSize / 2}px`;
-    zoomInner.style.top = `${-(sourceY / zoomLevel) * scale + lensSize / 2}px`;
-  }
 });
 
 sb3d.addEventListener("mouseleave", () => {
   sbTilt.style.transform = `scale(${zoomLevel})`;
-  if (zoomWrap) zoomWrap.classList.remove("visible");
 });
 
 /* =========================================================================

@@ -376,6 +376,7 @@ const BIBLIOGRAPHY = [
    ========================================================================= */
 let currentPage = 0;
 let zoomLevel = 1;
+let isTurning = false;
 
 const sb3d = document.getElementById("sb3d");
 const sbTilt = document.getElementById("sbTilt");
@@ -411,26 +412,44 @@ function pad2(n) {
 
 function renderBook(index, direction = 0) {
   const safeIndex = Math.max(0, Math.min(PLATES.length - 1, index));
-  currentPage = safeIndex;
   const plate = PLATES[safeIndex];
 
-  if (direction !== 0) {
-    sbBook.classList.add(direction > 0 ? "turning-next" : "turning-prev");
-    setTimeout(() => {
-      sbBook.classList.remove("turning-next", "turning-prev");
-    }, 240);
+  const updatePage = () => {
+    currentPage = safeIndex;
+    sbBook.innerHTML = plate.html;
+    sbCaptions.textContent = `${plate.num} · ${plate.caption}`;
+    pageCounter.textContent = `${pad2(safeIndex + 1)} / ${pad2(PLATES.length)}`;
+
+    sbLeft.disabled = safeIndex === 0;
+    sbRight.disabled = safeIndex === PLATES.length - 1;
+    document.querySelectorAll(".plate-item button").forEach((btn, idx) => {
+      btn.classList.toggle("active", idx === safeIndex);
+    });
+  };
+
+  if (direction === 0 || isTurning || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    updatePage();
+    return;
   }
 
-  sbBook.innerHTML = plate.html;
-  sbCaptions.textContent = `${plate.num} · ${plate.caption}`;
-  pageCounter.textContent = `${pad2(safeIndex + 1)} / ${pad2(PLATES.length)}`;
+  isTurning = true;
+  sbTilt.style.transform = `scale(${zoomLevel})`;
+  sbBook.classList.remove("enter-next", "enter-prev");
+  const oldPage = document.createElement("div");
+  oldPage.className = `sb-page-flip ${direction > 0 ? "next" : "prev"}`;
+  oldPage.innerHTML = `<div class="sb-flip-content">${sbBook.innerHTML}</div>`;
+  sbTilt.appendChild(oldPage);
 
-  sbLeft.disabled = safeIndex === 0;
-  sbRight.disabled = safeIndex === PLATES.length - 1;
-  // Tandai kartu aktif di Indeks Lembar
-  document.querySelectorAll(".plate-item button").forEach((btn, idx) => {
-    btn.classList.toggle("active", idx === safeIndex);
-  });
+  setTimeout(() => {
+    updatePage();
+    sbBook.classList.add(direction > 0 ? "enter-next" : "enter-prev");
+  }, 410);
+
+  setTimeout(() => {
+    oldPage.remove();
+    sbBook.classList.remove("enter-next", "enter-prev");
+    isTurning = false;
+  }, 840);
 }
 
 /* =========================================================================
@@ -518,6 +537,7 @@ document.addEventListener("keydown", (e) => {
 
 // Efek kemiringan 3D halus saat kursor bergerak di atas panggung buku
 sb3d.addEventListener("mousemove", (e) => {
+  if (isTurning) return;
   const rect = sb3d.getBoundingClientRect();
   const nx = (e.clientX - rect.left) / rect.width - 0.5;
   const ny = (e.clientY - rect.top) / rect.height - 0.5;
@@ -526,6 +546,30 @@ sb3d.addEventListener("mousemove", (e) => {
 
 sb3d.addEventListener("mouseleave", () => {
   sbTilt.style.transform = `scale(${zoomLevel})`;
+});
+
+let dragStartX = null;
+
+sb3d.addEventListener("pointerdown", (e) => {
+  if (e.pointerType === "mouse" && e.button !== 0) return;
+  dragStartX = e.clientX;
+  sb3d.setPointerCapture?.(e.pointerId);
+});
+
+sb3d.addEventListener("pointerup", (e) => {
+  if (dragStartX === null) return;
+  const distance = e.clientX - dragStartX;
+  dragStartX = null;
+  if (Math.abs(distance) < 45) return;
+  if (distance < 0 && currentPage < PLATES.length - 1) {
+    renderBook(currentPage + 1, 1);
+  } else if (distance > 0 && currentPage > 0) {
+    renderBook(currentPage - 1, -1);
+  }
+});
+
+sb3d.addEventListener("pointercancel", () => {
+  dragStartX = null;
 });
 
 /* =========================================================================

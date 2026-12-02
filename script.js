@@ -31,7 +31,6 @@ const PLATES = [
       </div>
       <div class="sheet-footer">
         <span>Arsip Lengkap Bab 1 – Bab 5</span>
-        <span>Halaman 01 / 12</span>
       </div>
     `
   },
@@ -55,7 +54,6 @@ const PLATES = [
       </p>
       <div class="sheet-footer">
         <span>Walter (2018); Li et al. (2024); Kerr &amp; Holden (1996)</span>
-        <span>Halaman 02 / 12</span>
       </div>
     `
   },
@@ -92,7 +90,6 @@ const PLATES = [
       </div>
       <div class="sheet-footer">
         <span>Keselarasan Pertanyaan &amp; Tujuan</span>
-        <span>Halaman 03 / 12</span>
       </div>
     `
   },
@@ -116,7 +113,6 @@ const PLATES = [
       </p>
       <div class="sheet-footer">
         <span>Li et al. (2024); Eagly &amp; Sczesny (2019)</span>
-        <span>Halaman 04 / 12</span>
       </div>
     `
   },
@@ -147,7 +143,6 @@ const PLATES = [
       </div>
       <div class="sheet-footer">
         <span>Natasya (2022); Prakasa (2016)</span>
-        <span>Halaman 05 / 12</span>
       </div>
     `
   },
@@ -171,7 +166,6 @@ const PLATES = [
       </ul>
       <div class="sheet-footer">
         <span>Eagly &amp; Sczesny (2019); Kerr &amp; Holden (1996)</span>
-        <span>Halaman 06 / 12</span>
       </div>
     `
   },
@@ -194,7 +188,6 @@ const PLATES = [
       </ul>
       <div class="sheet-footer">
         <span>Tinjauan Pustaka Internasional</span>
-        <span>Halaman 07 / 12</span>
       </div>
     `
   },
@@ -217,7 +210,6 @@ const PLATES = [
       </ul>
       <div class="sheet-footer">
         <span>Tinjauan Pustaka Nasional</span>
-        <span>Halaman 08 / 12</span>
       </div>
     `
   },
@@ -245,7 +237,6 @@ const PLATES = [
       </p>
       <div class="sheet-footer">
         <span>Budaya → Proses Psikologis → Keyakinan</span>
-        <span>Halaman 09 / 12</span>
       </div>
     `
   },
@@ -276,7 +267,6 @@ const PLATES = [
       </p>
       <div class="sheet-footer">
         <span>N = 60 · SPSS · Informed Consent</span>
-        <span>Halaman 10 / 12</span>
       </div>
     `
   },
@@ -302,7 +292,6 @@ const PLATES = [
       </div>
       <div class="sheet-footer">
         <span>t = 1,905; p = 0,062 (Tidak Signifikan)</span>
-        <span>Halaman 11 / 12</span>
       </div>
     `
   },
@@ -326,7 +315,6 @@ const PLATES = [
       </div>
       <div class="sheet-footer">
         <span>Kelompok 12 · Fakultas Psikologi UNTAR</span>
-        <span>Halaman 12 / 12</span>
       </div>
     `
   }
@@ -382,7 +370,6 @@ const sb3d = document.getElementById("sb3d");
 const sbTilt = document.getElementById("sbTilt");
 const sbBook = document.getElementById("sbBook");
 const sbCaptions = document.getElementById("sbCaptions");
-const pageCounter = document.getElementById("pageCounter");
 const sbLeft = document.getElementById("sbLeft");
 const sbRight = document.getElementById("sbRight");
 const zOut = document.getElementById("zOut");
@@ -391,18 +378,6 @@ const zRead = document.getElementById("zRead");
 const plateList = document.getElementById("plateList");
 const bibList = document.getElementById("bibList");
 const heroDown = document.getElementById("heroDown");
-const toastMsg = document.getElementById("toastMsg");
-
-function showToast(message) {
-  if (!toastMsg) return;
-  toastMsg.textContent = message;
-  toastMsg.classList.add("show");
-  clearTimeout(showToast._timer);
-  showToast._timer = setTimeout(() => {
-    toastMsg.classList.remove("show");
-  }, 2200);
-}
-
 /* =========================================================================
    RENDER HALAMAN BUKU 3D
    ========================================================================= */
@@ -418,7 +393,6 @@ function renderBook(index, direction = 0) {
     currentPage = safeIndex;
     sbBook.innerHTML = plate.html;
     sbCaptions.textContent = `${plate.num} · ${plate.caption}`;
-    pageCounter.textContent = `${pad2(safeIndex + 1)} / ${pad2(PLATES.length)}`;
 
     sbLeft.disabled = safeIndex === 0;
     sbRight.disabled = safeIndex === PLATES.length - 1;
@@ -475,7 +449,6 @@ function buildIndexAndBib() {
     const dir = targetIdx >= currentPage ? 1 : -1;
     renderBook(targetIdx, dir);
     document.getElementById("sketchbook").scrollIntoView({ behavior: "smooth" });
-    showToast(`Membuka ${PLATES[targetIdx].num}: ${PLATES[targetIdx].chapter}`);
   });
 
  bibList.innerHTML = BIBLIOGRAPHY.map(

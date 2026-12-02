@@ -732,19 +732,6 @@ section[id] {
   border: 1px solid var(--rule);
 }
 
-.page-counter {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--maroon);
-  min-width: 54px;
-}
-
-.tool-sep {
-  width: 1px;
-  height: 16px;
-  background: var(--rule);
-}
-
 .tool {
   width: 30px;
   height: 30px;

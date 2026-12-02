@@ -226,7 +226,7 @@ section[id] {
 }
 
 /* =========================================================================
-   HERO & BUKU KAJIAN INTERAKTIF 3D + LOUPE
+   HERO & BUKU KAJIAN INTERAKTIF 3D + KACA PEMBESAR
    ========================================================================= */
 .hero {
   position: relative;
@@ -409,6 +409,46 @@ section[id] {
   opacity: 0.78;
 }
 
+/* Kaca pembesar halaman */
+.zoomwrap {
+  position: absolute;
+  z-index: 20;
+  width: 152px;
+  height: 152px;
+  border: 2px solid rgba(143, 45, 42, 0.72);
+  border-radius: 50%;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  background: #fcf8ef;
+  box-shadow:
+    0 8px 24px rgba(35, 24, 16, 0.22),
+    inset 0 0 0 5px rgba(255, 253, 248, 0.78);
+  transition: opacity 0.12s ease, visibility 0.12s ease;
+}
+
+.zoomwrap.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.zoominner {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 740px;
+  min-height: 455px;
+  box-sizing: border-box;
+  padding: 32px 40px 28px 46px;
+  text-align: left;
+  background:
+    linear-gradient(90deg, rgba(45, 32, 22, 0.12) 0%, rgba(45, 32, 22, 0.03) 3.5%, transparent 9%),
+    linear-gradient(135deg, #fcf8ef 0%, #f5eddc 100%);
+  transform-origin: 0 0;
+  transform: scale(1.8);
+}
+
 /* Struktur Konten di Dalam Lembar Buku */
 .sheet-top-bar {
   display: flex;
@@ -546,75 +586,6 @@ section[id] {
   justify-content: space-between;
   font-size: 0.78rem;
   color: var(--ink-muted);
-}
-
-/* Kaca Pembesar (Loupe) */
-.zoomwrap {
-  display: none;
-}
-
-.loupe {
-  position: absolute;
-  top: 34px;
-  right: 34px;
-  width: 158px;
-  height: 158px;
-  border-radius: 50%;
-  cursor: grab;
-  z-index: 15;
-  touch-action: none;
-  transition: opacity 0.2s ease;
-}
-
-.loupe.hidden {
-  opacity: 0;
-  pointer-events: none;
-}
-
-.loupe:active {
-  cursor: grabbing;
-}
-
-.loupe .ring {
-  position: relative;
-  display: block;
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  border: 4px solid #6b4e35;
-  box-shadow:
-    0 12px 26px rgba(28, 18, 10, 0.32),
-    inset 0 0 14px rgba(255, 255, 255, 0.55);
-  overflow: hidden;
-  background: #fcf8ef;
-}
-
-.loupe .lens {
-  position: relative;
-  display: block;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-}
-
-.loupe-clone {
-  position: absolute;
-  top: 0;
-  left: 0;
-  transform-origin: 0 0;
-  pointer-events: none;
-}
-
-.loupe .grip {
-  position: absolute;
-  bottom: -18px;
-  right: -12px;
-  width: 44px;
-  height: 11px;
-  border-radius: 6px;
-  background: linear-gradient(90deg, #5a3e28, #876143);
-  transform: rotate(42deg);
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
 }
 
 /* Keterangan & Kontrol Buku */
@@ -1336,7 +1307,7 @@ section[id] {
     grid-template-columns: 1fr;
   }
 
-  .loupe {
+  .zoomwrap {
     width: 124px;
     height: 124px;
   }

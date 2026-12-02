@@ -50,7 +50,7 @@
 
   <main>
     <!-- ===================================================================
-         (1) HERO BUKU KAJIAN INTERAKTIF 12 LEMBAR (3D CURVED PAGE + LOUPE)
+         (1) HERO BUKU KAJIAN INTERAKTIF 12 LEMBAR (3D CURVED PAGE + KACA PEMBESAR)
          =================================================================== -->
     <section id="sketchbook" class="hero" aria-label="Buku Kajian Interaktif">
       <!-- Ornamen botani tinta kiri & kanan -->
@@ -95,12 +95,6 @@
             <div class="zoomwrap" id="zoomWrap" aria-hidden="true">
               <div class="zoominner" id="zoomInner"></div>
             </div>
-            <div class="loupe" id="loupe" title="Geser kaca pembesar di atas halaman">
-              <span class="grip"></span>
-              <span class="ring">
-                <span class="lens" id="loupeLens"></span>
-              </span>
-            </div>
           </div>
 
           <button class="sb-arrow right" id="sbRight" aria-label="Halaman berikutnya">
@@ -126,15 +120,9 @@
               <circle cx="8.6" cy="8.6" r="5.6"/><path d="M12.8 12.8 17.4 17.4M6.2 8.6h4.8M8.6 6.2v4.8"/>
             </svg>
           </button>
-          <span class="tool-sep" aria-hidden="true"></span>
-          <button class="tool" id="loupeBtn" aria-label="Aktifkan/nonaktifkan kaca pembesar" aria-pressed="true" title="Kaca Pembesar (Loupe)">
-            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
-              <circle cx="8.8" cy="8.8" r="5.8"/><path d="M13 13l4.4 4.4"/><path d="M6.4 7.2a3.2 3.2 0 0 1 2.4-1.4" opacity="0.55"/>
-            </svg>
-          </button>
         </div>
 
-        <p class="sb-hint" id="sbHint">Seret tepi halaman atau klik panah untuk membalik · Geser kaca pembesar untuk meneliti detail</p>
+        <p class="sb-hint" id="sbHint">Seret tepi halaman atau klik panah untuk membalik halaman</p>
       </div>
 
       <button class="hero-down" id="heroDown" aria-label="Gulir ke ringkasan penelitian">

@@ -1,6 +1,6 @@
 /* =========================================================================
    MONOGRAF PSIKOLOGI BUDAYA — KELOMPOK 12 UNTAR (BAB 1 – BAB 5)
-   Buku Kajian Interaktif 12 Lembar + Kaca Pembesar (Loupe) + Indeks & Pustaka
+   Buku Kajian Interaktif 12 Lembar + Kaca Pembesar + Indeks & Pustaka
    ========================================================================= */
 
 const PLATES = [
@@ -376,7 +376,6 @@ const BIBLIOGRAPHY = [
    ========================================================================= */
 let currentPage = 0;
 let zoomLevel = 1;
-let loupeActive = true;
 
 const sb3d = document.getElementById("sb3d");
 const sbTilt = document.getElementById("sbTilt");
@@ -388,9 +387,8 @@ const sbRight = document.getElementById("sbRight");
 const zOut = document.getElementById("zOut");
 const zIn = document.getElementById("zIn");
 const zRead = document.getElementById("zRead");
-const loupeBtn = document.getElementById("loupeBtn");
-const loupe = document.getElementById("loupe");
-const loupeLens = document.getElementById("loupeLens");
+const zoomWrap = document.getElementById("zoomWrap");
+const zoomInner = document.getElementById("zoomInner");
 const plateList = document.getElementById("plateList");
 const bibList = document.getElementById("bibList");
 const heroDown = document.getElementById("heroDown");
@@ -407,33 +405,10 @@ function showToast(message) {
 }
 
 /* =========================================================================
-   RENDER HALAMAN BUKU 3D & SINKRONISASI LOUPE
+   RENDER HALAMAN BUKU 3D & SINKRONISASI KACA PEMBESAR
    ========================================================================= */
 function pad2(n) {
   return String(n).padStart(2, "0");
-}
-
-function updateLoupeLens() {
-  if (!loupeActive || !loupe || !loupeLens || !sbBook) return;
-  const bookRect = sbBook.getBoundingClientRect();
-  const loupeRect = loupe.getBoundingClientRect();
-  const scale = 1.75;
-
-  const lensCenterX = loupeRect.left - bookRect.left + loupeRect.width / 2;
-  const lensCenterY = loupeRect.top - bookRect.top + loupeRect.height / 2;
-
-  loupeLens.innerHTML = "";
-  const clone = sbBook.cloneNode(true);
-  clone.removeAttribute("id");
-  clone.className = "sb-book loupe-clone";
-  clone.style.width = `${bookRect.width / zoomLevel}px`;
-  clone.style.minHeight = `${bookRect.height / zoomLevel}px`;
-
-  const offsetX = loupeRect.width / 2 - (lensCenterX / zoomLevel) * scale;
-  const offsetY = loupeRect.height / 2 - (lensCenterY / zoomLevel) * scale;
-  clone.style.transform = `translate(${offsetX}px, ${offsetY}px) scale(${scale})`;
-
-  loupeLens.appendChild(clone);
 }
 
 function renderBook(index, direction = 0) {
@@ -454,13 +429,12 @@ function renderBook(index, direction = 0) {
 
   sbLeft.disabled = safeIndex === 0;
   sbRight.disabled = safeIndex === PLATES.length - 1;
+  if (zoomInner) zoomInner.innerHTML = plate.html;
 
   // Tandai kartu aktif di Indeks Lembar
   document.querySelectorAll(".plate-item button").forEach((btn, idx) => {
     btn.classList.toggle("active", idx === safeIndex);
   });
-
-  requestAnimationFrame(updateLoupeLens);
 }
 
 /* =========================================================================
@@ -503,13 +477,8 @@ function buildIndexAndBib() {
 }
 
 /* =========================================================================
-   KONTROL NAVIGASI BUKU, ZOOM, TILT 3D & DRAG LOUPE
+   KONTROL NAVIGASI BUKU, ZOOM & TILT 3D
    ========================================================================= */
-function applyZoom() {
-  sbTilt.style.transform = `scale(${zoomLevel})`;
-  zRead.textContent = `${Math.round(zoomLevel * 100)}%`;
-  requestAnimationFrame(updateLoupeLens);
-}
 
 sbLeft.addEventListener("click", () => {
   if (currentPage > 0) renderBook(currentPage - 1, -1);
@@ -529,13 +498,13 @@ zOut.addEventListener("click", () => {
   applyZoom();
 });
 
-loupeBtn.addEventListener("click", () => {
-  loupeActive = !loupeActive;
-  loupeBtn.setAttribute("aria-pressed", String(loupeActive));
-  loupe.classList.toggle("hidden", !loupeActive);
-  if (loupeActive) updateLoupeLens();
-  showToast(loupeActive ? "Kaca pembesar diaktifkan" : "Kaca pembesar disembunyikan");
-});
+function applyZoom() {
+  sbTilt.style.transform = `scale(${zoomLevel})`;
+  zRead.textContent = `${Math.round(zoomLevel * 100)}%`;
+  zOut.disabled = zoomLevel <= 0.85;
+  zIn.disabled = zoomLevel >= 1.25;
+}
+
 
 heroDown.addEventListener("click", () => {
   document.getElementById("ringkasan").scrollIntoView({ behavior: "smooth" });
@@ -557,46 +526,29 @@ sb3d.addEventListener("mousemove", (e) => {
   const nx = (e.clientX - rect.left) / rect.width - 0.5;
   const ny = (e.clientY - rect.top) / rect.height - 0.5;
   sbTilt.style.transform = `scale(${zoomLevel}) rotateY(${nx * 4.5}deg) rotateX(${-ny * 3.5}deg)`;
+
+  if (zoomWrap && zoomInner) {
+    const lensSize = zoomWrap.offsetWidth;
+    const lensLeft = Math.max(0, Math.min(rect.width - lensSize, e.clientX - rect.left - lensSize / 2));
+    const lensTop = Math.max(0, Math.min(rect.height - lensSize, e.clientY - rect.top - lensSize / 2));
+    zoomWrap.style.left = `${lensLeft}px`;
+    zoomWrap.style.top = `${lensTop}px`;
+    zoomWrap.classList.add("visible");
+
+    const bookRect = sbBook.getBoundingClientRect();
+    const scale = 1.8;
+    const sourceX = e.clientX - bookRect.left;
+    const sourceY = e.clientY - bookRect.top;
+    zoomInner.style.width = `${bookRect.width / zoomLevel}px`;
+    zoomInner.style.minHeight = `${bookRect.height / zoomLevel}px`;
+    zoomInner.style.left = `${-(sourceX / zoomLevel) * scale + lensSize / 2}px`;
+    zoomInner.style.top = `${-(sourceY / zoomLevel) * scale + lensSize / 2}px`;
+  }
 });
 
 sb3d.addEventListener("mouseleave", () => {
   sbTilt.style.transform = `scale(${zoomLevel})`;
-});
-
-// Drag kaca pembesar (Loupe)
-let isDraggingLoupe = false;
-let dragOffsetX = 0;
-let dragOffsetY = 0;
-
-loupe.addEventListener("pointerdown", (e) => {
-  isDraggingLoupe = true;
-  loupe.setPointerCapture(e.pointerId);
-  const loupeRect = loupe.getBoundingClientRect();
-  dragOffsetX = e.clientX - loupeRect.left;
-  dragOffsetY = e.clientY - loupeRect.top;
-});
-
-loupe.addEventListener("pointermove", (e) => {
-  if (!isDraggingLoupe) return;
-  const stageRect = sb3d.getBoundingClientRect();
-  const maxLeft = stageRect.width - loupe.offsetWidth;
-  const maxTop = stageRect.height - loupe.offsetHeight;
-
-  const nextLeft = Math.max(0, Math.min(maxLeft, e.clientX - stageRect.left - dragOffsetX));
-  const nextTop = Math.max(0, Math.min(maxTop, e.clientY - stageRect.top - dragOffsetY));
-
-  loupe.style.right = "auto";
-  loupe.style.left = `${nextLeft}px`;
-  loupe.style.top = `${nextTop}px`;
-  updateLoupeLens();
-});
-
-loupe.addEventListener("pointerup", () => {
-  isDraggingLoupe = false;
-});
-
-window.addEventListener("resize", () => {
-  requestAnimationFrame(updateLoupeLens);
+  if (zoomWrap) zoomWrap.classList.remove("visible");
 });
 
 /* =========================================================================
@@ -643,3 +595,4 @@ if (navToggle && navMenu) {
    ========================================================================= */
 buildIndexAndBib();
 renderBook(0, 0);
+applyZoom();
